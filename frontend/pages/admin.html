@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Edutrack</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .section-content { display: none; }
+    .section-content.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Edutrack</h2>
+        <p class="text-muted" style="font-size: 0.85rem">Admin Portal</p>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" data-section="users">Manage Users</a></li>
+        <li><a href="#" data-section="classes">Manage Classes</a></li>
+        <li><a href="#" data-section="timetable">Manage Timetable</a></li>
+        <li><a href="#" data-section="circulars">Manage Circulars</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h3 id="welcome-message">Welcome, Admin</h3>
+        </div>
+        <button class="btn btn-outline" onclick="ui.logout()">Logout</button>
+      </div>
+
+      <!-- Users Section -->
+      <section id="users-section" class="section-content active">
+        <div class="card">
+          <div class="card-header flex justify-between items-center">
+            <h3 class="card-title">Manage Users</h3>
+          </div>
+          <div class="card-body">
+            <form id="addUserForm" class="flex gap-4 items-center mb-4">
+              <div class="form-group mb-0">
+                <input type="text" id="addUserName" class="form-control" placeholder="Name" required>
+              </div>
+              <div class="form-group mb-0">
+                <input type="email" id="addUserEmail" class="form-control" placeholder="Email" required>
+              </div>
+              <div class="form-group mb-0">
+                <input type="password" id="addUserPassword" class="form-control" placeholder="Password" required>
+              </div>
+              <div class="form-group mb-0">
+                <select id="addUserRole" class="form-control" required>
+                  <option value="student">Student</option>
+                  <option value="teacher">Teacher</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Add User</button>
+            </form>
+            <div class="table-responsive">
+              <table class="table" id="usersTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Classes Section -->
+      <section id="classes-section" class="section-content">
+        <div class="card">
+          <div class="card-header flex justify-between items-center">
+            <h3 class="card-title">Manage Classes</h3>
+          </div>
+          <div class="card-body">
+            <form id="addClassForm" class="flex gap-4 items-center mb-4">
+              <div class="form-group mb-0">
+                <input type="text" id="addClassName" class="form-control" placeholder="Class Name (e.g. 10th Grade)" required>
+              </div>
+              <div class="form-group mb-0">
+                <select id="addClassTeacher" class="form-control" required>
+                  <option value="">Select Teacher</option>
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Class</button>
+            </form>
+            <div class="table-responsive">
+              <table class="table" id="classesTable">
+                <thead>
+                  <tr>
+                    <th>Class ID</th>
+                    <th>Name</th>
+                    <th>Assigned Teacher</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timetable Section -->
+      <section id="timetable-section" class="section-content">
+        <div class="card">
+          <div class="card-header flex justify-between items-center">
+            <h3 class="card-title">Manage Timetable</h3>
+          </div>
+          <div class="card-body">
+            <form id="addTimetableForm" class="flex gap-4 items-center mb-4">
+              <div class="form-group mb-0">
+                <select id="addTimetableClass" class="form-control" required>
+                  <option value="">Select Class</option>
+                </select>
+              </div>
+              <div class="form-group mb-0">
+                <input type="text" id="addTimetableSubject" class="form-control" placeholder="Subject" required>
+              </div>
+              <div class="form-group mb-0">
+                <input type="text" id="addTimetableTime" class="form-control" placeholder="Time (e.g. Mon 10:00 AM)" required>
+              </div>
+              <div class="form-group mb-0">
+                <select id="addTimetableTeacher" class="form-control" required>
+                  <option value="">Select Teacher</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Row</button>
+            </form>
+            <div class="table-responsive">
+              <table class="table" id="timetableTable">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Time</th>
+                    <th>Teacher</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Circulars Section -->
+      <section id="circulars-section" class="section-content">
+        <div class="card">
+          <div class="card-header flex justify-between items-center">
+            <h3 class="card-title">Manage Circulars</h3>
+          </div>
+          <div class="card-body">
+            <form id="addCircularForm" class="flex gap-4 items-center mb-4">
+              <div class="form-group mb-0">
+                <input type="text" id="addCircularTitle" class="form-control" placeholder="Title" required>
+              </div>
+              <div class="form-group mb-0" style="flex-grow: 1;">
+                <input type="text" id="addCircularMessage" class="form-control" placeholder="Message" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Post Circular</button>
+            </form>
+            <div class="table-responsive">
+              <table class="table" id="circularsTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

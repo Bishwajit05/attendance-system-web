@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edutrack - The Future of Attendance</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+    /* Specific Landing Page Overrides */
+    body {
+      background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: var(--text-dark);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -10%;
+      background: linear-gradient(135deg, rgba(238, 242, 255, 0.85) 0%, rgba(224, 231, 255, 0.95) 100%);
+      z-index: -1;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar-brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: tracking-tight;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links a {
+      margin-left: 2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--primary) 0%, #c026d3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: left;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.15);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .feature-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+
+      .navbar {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+
+      .hero-section {
+        padding: 3rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-brand">Edutrack.</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="./login.html" class="btn btn-primary" style="margin-left: 20px; color: white;">Log In / Portal</a>
+    </div>
+  </nav>
+
+  <main class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">Next-Generation Administration</div>
+      <h1 class="hero-title">Seamless Attendance Intelligence</h1>
+      <p class="hero-subtitle">Empower your educational institution with beautiful workflows, real-time analytics, and
+        secure administrative control. No more bland spreadsheets.</p>
+
+      <div class="flex gap-4 justify-center" style="margin-top: 2rem;">
+        <a href="./login.html" class="btn btn-primary"
+          style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 99px;">
+          Access Dashboard ->
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <section id="features" class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">👑</div>
+      <h3 class="feature-title">Powerful Admin Controls</h3>
+      <p class="feature-desc">Easily orchestrate users, classes, assignments, and school-wide tracking through a highly
+        integrated portal.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3 class="feature-title">Effortless Teacher View</h3>
+      <p class="feature-desc">Marking attendance is instantaneous. Teachers select their class, pick a date, and log
+        engagement visually.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎓</div>
+      <h3 class="feature-title">Transparent Student Stats</h3>
+      <p class="feature-desc">Students get premium real-time metrics summarizing their overall performance, alongside
+        direct timetable views.</p>
+    </div>
+  </section>
+
+</body>
+
+</html>

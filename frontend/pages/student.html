@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Edutrack</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .section-content { display: none; }
+    .section-content.active { display: block; }
+    
+    .stats-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+    }
+    .stats-card .percentage {
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Edutrack</h2>
+        <p class="text-muted" style="font-size: 0.85rem">Student Portal</p>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" data-section="attendance">My Attendance</a></li>
+        <li><a href="#" data-section="timetable">Timetable</a></li>
+        <li><a href="#" data-section="circulars">Circulars</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h3 id="welcome-message">Welcome, Student</h3>
+        </div>
+        <button class="btn btn-outline" onclick="ui.logout()">Logout</button>
+      </div>
+
+      <!-- Attendance Section -->
+      <section id="attendance-section" class="section-content active">
+        <div class="stats-card">
+          <h4>Overall Attendance</h4>
+          <div class="percentage" id="attendancePercentage">--%</div>
+          <p id="attendanceRatio">-- present out of -- total classes</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Records</h3>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table" id="studentRecordsTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Class Name</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timetable Section -->
+      <section id="timetable-section" class="section-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">My Timetable</h3>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table" id="studentTimetableTable">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Time</th>
+                    <th>Teacher</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Circulars Section -->
+      <section id="circulars-section" class="section-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Announcements</h3>
+          </div>
+          <div class="card-body">
+            <div id="studentCircularsList" style="display: flex; flex-direction: column; gap: 1rem;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/student.js"></script>
+</body>
+</html>

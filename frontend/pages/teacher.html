@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - Edutrack</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .section-content { display: none; }
+    .section-content.active { display: block; }
+    
+    .attendance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-toggle {
+      display: flex;
+      gap: 1rem;
+    }
+    .status-toggle label {
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Edutrack</h2>
+        <p class="text-muted" style="font-size: 0.85rem">Teacher Portal</p>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" data-section="take-attendance">Take Attendance</a></li>
+        <li><a href="#" data-section="view-attendance">View Past Records</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h3 id="welcome-message">Welcome, Teacher</h3>
+        </div>
+        <button class="btn btn-outline" onclick="ui.logout()">Logout</button>
+      </div>
+
+      <!-- Take Attendance Section -->
+      <section id="take-attendance-section" class="section-content active">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Take Attendance</h3>
+          </div>
+          <div class="card-body">
+            <div class="flex gap-4 mb-4 items-center">
+              <select id="classSelectTake" class="form-control" style="max-width: 250px;">
+                <option value="">Select Assigned Class</option>
+              </select>
+              <input type="date" id="attendanceDateTake" class="form-control" style="max-width: 200px;" required>
+              <button class="btn btn-primary" onclick="loadStudentsForAttendance()">Load Students</button>
+            </div>
+
+            <div id="studentsListArea" class="hidden">
+              <h4 class="mb-4">Mark Attendance</h4>
+              <div id="studentsList"></div>
+              <button class="btn btn-primary mt-4" onclick="submitAttendance()">Submit Attendance</button>
+            </div>
+            
+            <p id="noStudentsMsg" class="text-muted hidden">No students found or class not selected.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- View Past Attendance Section -->
+      <section id="view-attendance-section" class="section-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Past Attendance Records</h3>
+          </div>
+          <div class="card-body">
+            <div class="flex gap-4 mb-4 flex-wrap">
+              <select id="classSelectView" class="form-control" style="flex: 1; min-width: 200px;">
+                <option value="">Select Class</option>
+              </select>
+              <input type="date" id="attendanceDateView" class="form-control" style="flex: 1; min-width: 200px;">
+              <button class="btn btn-outline" onclick="fetchPastAttendance()">Fetch Records</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table" id="pastAttendanceTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Records -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/teacher.js"></script>
+</body>
+</html>
